@@ -96,12 +96,12 @@ def load_albums(filename="albums.txt"):
         def read():
             return f.readline().strip()
 
-        for _ in range(int(read())):
+        for i in range(int(read())):
             title, artist = read(), read()
             genre = int(read())
             image = pygame.image.load(f"images/{read()}").convert()
             artwork = pygame.transform.smoothscale(image, (ALBUM_SIZE, ALBUM_SIZE))
-            tracks = [Track(read(), read()) for _ in range(int(read()))]
+            tracks = [Track(read(), read()) for i in range(int(read()))]
             albums.append(Album(title, artist, genre, artwork, tracks))
 
 
