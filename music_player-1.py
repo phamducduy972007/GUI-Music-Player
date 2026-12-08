@@ -44,9 +44,7 @@ page = 0
 song_length = 0
 error_message = ""
 
-# Resources
 font = None
-background = None
 images = {}
 
 
@@ -67,13 +65,12 @@ class Album:
 
 # ---------- Setup ----------
 def init():
-    global font, background
+    global font 
     pygame.init()
     pygame.mixer.init()
     screen = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
     pygame.display.set_caption("GUI Music Player")
     font = pygame.font.SysFont(None, 24)
-    background = make_background()
 
     for name in ("pre", "pause", "unpause", "next"):
         image = pygame.image.load(f"images/{name}.png").convert_alpha()
@@ -81,27 +78,38 @@ def init():
     return screen
 
 
-def make_background():
-    surface = pygame.Surface((WIN_WIDTH, WIN_HEIGHT))
-    for y in range(WIN_HEIGHT):
+def draw_background(screen):
+    y = 0
+    while y < WIN_HEIGHT:
         ratio = y / WIN_HEIGHT
-        color = [int(t + (b - t) * ratio) for t, b in zip(TOP_COLOR, BOTTOM_COLOR)]
-        pygame.draw.line(surface, color, (0, y), (WIN_WIDTH, y))
-    return surface
+        r = int(TOP_COLOR[0] + (BOTTOM_COLOR[0] - TOP_COLOR[0]) * ratio)
+        g = int(TOP_COLOR[1] + (BOTTOM_COLOR[1] - TOP_COLOR[1]) * ratio)
+        b = int(TOP_COLOR[2] + (BOTTOM_COLOR[2] - TOP_COLOR[2]) * ratio)
+        pygame.draw.line(screen, (r, g, b), (0, y), (WIN_WIDTH, y))
+        y += 1
 
 
 def load_albums(filename="albums.txt"):
     albums.clear()
     with open(filename, "r", encoding="utf-8") as f:
-        def read():
-            return f.readline().strip()
+        num_albums = int(f.readline().strip())
 
-        for i in range(int(read())):
-            title, artist = read(), read()
-            genre = int(read())
-            image = pygame.image.load(f"images/{read()}").convert()
+        for _ in range(num_albums):
+            title = f.readline().strip()
+            artist = f.readline().strip()
+            genre = int(f.readline().strip())
+            artwork_file = f.readline().strip()
+
+            image = pygame.image.load(f"images/{artwork_file}").convert()
             artwork = pygame.transform.smoothscale(image, (ALBUM_SIZE, ALBUM_SIZE))
-            tracks = [Track(read(), read()) for i in range(int(read()))]
+
+            num_tracks = int(f.readline().strip())
+            tracks = []
+            for _ in range(num_tracks):
+                track_title = f.readline().strip()
+                track_path = f.readline().strip()
+                tracks.append(Track(track_title, track_path))
+
             albums.append(Album(title, artist, genre, artwork, tracks))
 
 
@@ -254,7 +262,7 @@ def draw_player(screen):
 
 
 def draw(screen):
-    screen.blit(background, (0, 0))
+    draw_background(screen)
     draw_albums(screen)
     draw_track_list(screen)
     draw_player(screen)
