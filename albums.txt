@@ -1,4 +1,4 @@
-4
+6
 12 Songs
 Neil Diamond
 1
@@ -15,25 +15,47 @@ Bob Dylan
 4
 album2.png
 2
-Like a Rolling Stone
-sounds/rolling_stone.mp3
 Blowin' in the Wind
 sounds/blowin_wind.mp3
+Like a Rolling Stone
+sounds/rolling_stone.mp3
 The Millennium Collection
 The Platters
-2
+3
 album3.png
 2
-Only You
-sounds/only_you.mp3
 The Great Pretender
 sounds/great_pretender.mp3
+Only You
+sounds/only_you.mp3
 The Best of Carly Simon
 Carly Simon
 1
 album4.png
 2
-You're So Vain
-sounds/youre_so_vain.mp3
 Anticipation
 sounds/anticipation.mp3
+You're So Vain
+sounds/youre_so_vain.mp3
+HVL
+HVL
+1
+hvl.png
+3
+Neu Nhu Ta Chang Con
+sounds/neu_nhu_ta_chang_con.mp3
+Nguyen Van Muoi
+sounds/nguyen_van_muoi.mp3
+IDK
+sounds/idk.mp3
+Loi Choi
+Wren Evans
+1
+loi_choi.png
+3
+Tung Quen
+sounds/tung_quen.mp3
+Call Me
+sounds/call_me.mp3
+Phong Do Tim Em
+sounds/phong_do_tim_em.mp3
