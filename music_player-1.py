@@ -1,3 +1,4 @@
+import os
 import random
 import sys
 import pygame
@@ -66,6 +67,7 @@ class Album:
 # ---------- Setup ----------
 def init():
     global font 
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
     pygame.init()
     pygame.mixer.init()
     screen = pygame.display.set_mode((WIN_WIDTH, WIN_HEIGHT))
