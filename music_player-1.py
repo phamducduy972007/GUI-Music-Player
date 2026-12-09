@@ -252,7 +252,7 @@ def draw_player(screen):
         draw_text(screen, error_message, TRACK_X, 375, YELLOW)
     if playing_track is not None:
         title = albums[playing_album].tracks[playing_track].title
-        draw_text(screen, "Now playing: " + title, TRACK_X, 375) if is_paused == False else draw_text(screen, "Stop playing: " + title, TRACK_X, 375)
+        draw_text(screen, "Now playing: " + title, TRACK_X, 375)
         elapsed = max(0, pygame.mixer.music.get_pos() / 1000)
         draw_bar(screen, BAR_RECT, elapsed / song_length if song_length else 0)
         draw_text(screen, f"{format_time(elapsed)} / {format_time(song_length)}", TRACK_X, 422)
