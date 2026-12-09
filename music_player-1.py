@@ -30,7 +30,7 @@ PAGE_PREV_RECT = (20, 522, 35, 24)
 PAGE_NEXT_RECT = (170, 522, 35, 24)
 
 GENRE = {"POP": 1, "CLASSIC": 2, "JAZZ": 3, "ROCK": 4}
-GENRE_NAMES = {number: name for name, number in GENRE.items()}
+GENRE_NAMES = {1: "POP", 2: "CLASSIC", 3: "JAZZ", 4: "ROCK"}
 REPEAT_MODES = ["OFF", "ONE", "ALL"]
 
 # State
