@@ -96,7 +96,7 @@ def load_albums(filename="albums.txt"):
     with open(filename, "r", encoding="utf-8") as f:
         num_albums = int(f.readline().strip())
 
-        for _ in range(num_albums):
+        for i in range(num_albums):
             title = f.readline().strip()
             artist = f.readline().strip()
             genre = int(f.readline().strip())
@@ -107,7 +107,7 @@ def load_albums(filename="albums.txt"):
 
             num_tracks = int(f.readline().strip())
             tracks = []
-            for _ in range(num_tracks):
+            for i in range(num_tracks):
                 track_title = f.readline().strip()
                 track_path = f.readline().strip()
                 tracks.append(Track(track_title, track_path))
